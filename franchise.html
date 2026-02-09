@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Franchise Panel — Harsh Computer Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-professional">
+  
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand" style="margin-bottom: 2rem; padding-left: 1rem;">Franchise Panel</div>
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="width: 80px; height: 80px; background: var(--secondary); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #000;">
+          <i class="fas fa-building"></i>
+        </div>
+        <h4 style="color: var(--heading);">Nagpur Center</h4>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">ID: FR-NGP-01</p>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="#" class="fran-nav-link active" data-target="fran-dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="#" class="fran-nav-link" data-target="fran-courses"><i class="fas fa-book-open"></i> Course Catalog</a></li>
+        <li><a href="#" class="fran-nav-link" data-target="fran-students"><i class="fas fa-users"></i> My Students</a></li>
+        <li><a href="#" class="fran-nav-link" data-target="fran-attendance"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+        <li><a href="#" class="fran-nav-link" data-target="fran-mqs"><i class="fas fa-file-alt"></i> MQS Exams</a></li>
+        <li><a href="#" class="fran-nav-link" data-target="fran-fees"><i class="fas fa-rupee-sign"></i> Fees</a></li>
+        <li><a href="#" class="fran-nav-link" data-target="fran-transcripts"><i class="fas fa-file-alt"></i> Transcripts</a></li>
+        <li><a href="#" class="fran-nav-link" data-target="fran-idcards"><i class="fas fa-id-card"></i> ID Cards</a></li>
+        <li><a href="#" class="fran-nav-link" data-target="fran-support"><i class="fas fa-headset"></i> Support</a></li>
+        <li><a href="index.html" style="color: var(--accent);"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <header class="dashboard-header">
+        <h2 style="color: var(--heading);">Franchise Dashboard</h2>
+        <div style="color: var(--text-muted);">Manage your center and students</div>
+      </header>
+
+      <!-- SECTION: DASHBOARD HOME -->
+      <div id="fran-dashboard" class="fran-section active">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Total Students</h3>
+                    <p id="fran-total-students">0</p>
+                </div>
+                <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Available Courses</h3>
+                    <p id="fran-active-courses">0</p>
+                </div>
+                <div class="stat-icon" style="color: var(--secondary); background: rgba(245, 158, 11, 0.1);"><i class="fas fa-book"></i></div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 2rem;">
+            <h3 style="margin-bottom: 1rem; color: var(--heading);">Quick Links</h3>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-cta" onclick="document.querySelector('[data-target=fran-students]').click()">View Students</button>
+                <button class="btn-secondary" onclick="document.querySelector('[data-target=fran-courses]').click()">Check Courses</button>
+            </div>
+        </div>
+      </div>
+
+      <!-- SECTION: COURSE CATALOG -->
+      <div id="fran-courses" class="fran-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Available Course Catalog</h3>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">These are the courses currently available for student enrollment.</p>
+        <div id="fran-courses-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+            <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- SECTION: MY STUDENTS -->
+      <div id="fran-students" class="fran-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Enrolled Students</h3>
+        <div class="table-container" style="overflow-x: auto;">
+            <button class="btn-cta" onclick="openModal('franStudentModal')" style="margin-bottom: 1rem;">+ Add New Student</button>
+            <table class="admin-table" style="min-width: 800px;">
+            <thead>
+                <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="fran-students-table-body">
+                <!-- Dynamic Content -->
+            </tbody>
+            </table>
+        </div>
+      </div>
+
+      <!-- SECTION: ATTENDANCE -->
+      <div id="fran-attendance" class="fran-section">
+        <div class="attendance-card">
+            <div class="attendance-header">
+                <h3><i class="fas fa-calendar-check" style="color: var(--primary); margin-right: 0.5rem;"></i> Mark Attendance</h3>
+            </div>
+            <div class="attendance-filters">
+                <div class="form-group">
+                    <label><i class="far fa-calendar-alt"></i> Select Date</label>
+                    <input type="date" id="franAttDate" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-book"></i> Select Course</label>
+                    <select id="franAttCourse">
+                        <option value="">Select Course</option>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Select Student (Optional)</label>
+                    <select id="franAttStudent">
+                        <option value="">All Students</option>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button class="btn-cta" onclick="loadAttendanceSheet('franchise')" style="width: 100%;"><i class="fas fa-search"></i> Load Students</button>
+                </div>
+            </div>
+        </div>
+        <div id="fran-attendance-sheet-container" style="display:none;">
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fran-attendance-table-body"></tbody>
+                </table>
+            </div>
+            <button class="btn-cta" style="margin-top: 1.5rem; float: right;" onclick="saveAttendance('franchise')"><i class="fas fa-save"></i> Save Attendance Record</button>
+        </div>
+      </div>
+
+      <!-- SECTION: MQS EXAMS -->
+      <div id="fran-mqs" class="fran-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--heading);">Franchise Exam Management</h3>
+            <button class="btn-cta" onclick="openExamModal()">+ Create Exam</button>
+        </div>
+
+        <div class="form-tabs" style="margin-bottom: 1.5rem;">
+            <button class="tab-btn active" onclick="switchFranMqsTab('exams')">My Exams</button>
+            <button class="tab-btn" onclick="switchFranMqsTab('evaluation')">Student Evaluation</button>
+        </div>
+
+        <div id="fran-mqs-exams-list">
+            <!-- Dynamic Exam Cards -->
+        </div>
+
+        <div id="fran-mqs-evaluation-list" style="display: none;">
+            <!-- Dynamic Evaluation Cards -->
+        </div>
+      </div>
+
+      <!-- SECTION: TRANSCRIPTS -->
+      <div id="fran-transcripts" class="fran-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--heading);">Transcript Management</h3>
+            <button class="btn-cta" onclick="openModal('franTranscriptModal')">+ Generate Transcript</button>
+        </div>
+        <div class="table-container">
+            <table class="admin-table">
+                <thead><tr><th>Student</th><th>Course</th><th>Grade</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="fran-transcript-table"></tbody>
+            </table>
+        </div>
+      </div>
+
+      <!-- SECTION: ID CARDS -->
+      <div id="fran-idcards" class="fran-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--heading);">ID Card Management</h3>
+            <button class="btn-cta" onclick="openModal('franIdCardModal')">+ Issue ID Card</button>
+        </div>
+        <div class="table-container">
+            <table class="admin-table">
+                <thead><tr><th>Student</th><th>ID</th><th>Validity</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="fran-idcard-table"></tbody>
+            </table>
+        </div>
+      </div>
+
+      <!-- SECTION: FEES -->
+      <div id="fran-fees" class="fran-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Student Fee Status</h3>
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr><th>Student</th><th>Course</th><th>Paid</th><th>Pending</th><th>Status</th></tr>
+                </thead>
+                <tbody id="fran-fees-table-body">
+                    <!-- Dynamic Content -->
+                </tbody>
+            </table>
+        </div>
+      </div>
+
+      <!-- SECTION: SUPPORT -->
+      <div id="fran-support" class="fran-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--heading);">Support Tickets</h3>
+            <button class="btn-cta" onclick="openModal('ticketModal')">+ Raise Ticket</button>
+        </div>
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr><th>ID</th><th>Subject</th><th>Status</th></tr>
+                </thead>
+                <tbody id="fran-support-table-body">
+                    <!-- Dynamic Content -->
+                </tbody>
+            </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create Exam Modal (Same as Admin) -->
+  <div id="examModal" class="modal">
+    <div class="modal-content" style="max-width: 800px;">
+        <span class="close-modal" onclick="closeModal('examModal')">&times;</span>
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Create MQS Exam</h3>
+        <form id="createExamForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Exam Title</label>
+                    <input type="text" id="examTitle" required placeholder="e.g. ADCA Final Exam">
+                </div>
+                <div class="form-group">
+                    <label>Course</label>
+                    <select id="examCourse" required>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+            </div>
+            
+            <div id="questions-container">
+                <!-- 4 Questions will be generated here -->
+            </div>
+
+            <button type="button" class="btn-secondary" onclick="addQuestion()" style="width: 100%; margin-bottom: 1rem; border: 2px dashed var(--border);">+ Add Another Question</button>
+            <button type="submit" class="btn-cta" style="width: 100%;">Save Exam</button>
+        </form>
+    </div>
+  </div>
+
+  <!-- Franchise Add Student Modal -->
+  <div id="franStudentModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('franStudentModal')">&times;</span>
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Add New Student</h3>
+        <form id="franAddStudentForm">
+            <div class="modal-form-grid">
+                <div class="form-group full-width">
+                    <label>Full Name</label>
+                    <input type="text" id="fsName" required placeholder="Enter student name">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="fsMobile" required placeholder="10-digit mobile">
+                </div>
+                <div class="form-group">
+                    <label>Email ID</label>
+                    <input type="email" id="fsEmail" required placeholder="student@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="fsPassword" required placeholder="Set a secure password">
+                </div>
+                <div class="form-group">
+                    <label>Batch / Time</label>
+                    <input type="text" id="fsBatch" placeholder="e.g. Morning 8-9 AM">
+                </div>
+                <div class="form-group full-width">
+                    <label>Course</label>
+                    <select id="fsCourse" required>
+                        <option value="">Select Course</option>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                
+                <!-- Fees Section -->
+                <div class="form-group">
+                    <label>Total Fees</label>
+                    <input type="number" id="fsTotalFees" required>
+                </div>
+                <div class="form-group">
+                    <label>Fees Paid</label>
+                    <input type="number" id="fsPaidFees" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-cta" style="width: 100%; margin-top: 1.5rem;">Register Student</button>
+        </form>
+    </div>
+  </div>
+
+  <!-- Evaluation Modal -->
+  <div id="evaluationModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('evaluationModal')">&times;</span>
+        <h3 style="margin-bottom: 1rem;">Evaluate Student</h3>
+        <div id="eval-content"></div>
+        <div class="form-group" style="margin-top: 1rem;">
+            <label>Remarks</label>
+            <textarea id="evalRemarks" rows="2" placeholder="Excellent / Needs Improvement"></textarea>
+        </div>
+        <button id="btnSubmitEval" class="btn-cta" style="width: 100%;">Submit for Approval</button>
+    </div>
+  </div>
+
+  <!-- Franchise Generate Transcript Modal -->
+  <div id="franTranscriptModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('franTranscriptModal')">&times;</span>
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Generate Transcript</h3>
+        <form id="franGenerateTranscriptForm">
+            <div class="form-group">
+                <label>Select Student</label>
+                <select id="ftrStudent" required></select>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Theory Marks (Out of 100)</label>
+                    <input type="number" id="ftrTheory" required placeholder="0-100">
+                </div>
+                <div class="form-group">
+                    <label>Practical Marks (Out of 100)</label>
+                    <input type="number" id="ftrPractical" required placeholder="0-100">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Viva / Project (Out of 50)</label>
+                <input type="number" id="ftrViva" required placeholder="0-50">
+            </div>
+
+            <div class="form-group">
+                <label>Remarks</label>
+                <input type="text" id="ftrRemarks" placeholder="e.g. Excellent Performance">
+            </div>
+            <button type="submit" class="btn-cta" style="width: 100%;">Generate & Publish</button>
+        </form>
+    </div>
+  </div>
+
+  <!-- Franchise Issue ID Card Modal -->
+  <div id="franIdCardModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('franIdCardModal')">&times;</span>
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Issue Student ID Card</h3>
+        <form id="franIssueIdCardForm">
+            <div class="form-group">
+                <label>Select Student</label>
+                <select id="fidStudent" required></select>
+            </div>
+            <div class="form-group">
+                <label>Student Photo URL</label>
+                <input type="text" id="fidPhoto" placeholder="https://example.com/photo.jpg" value="https://via.placeholder.com/150">
+            </div>
+            <div class="form-group">
+                <label>Valid Till</label>
+                <input type="date" id="fidValidity" required>
+            </div>
+            <button type="submit" class="btn-cta" style="width: 100%;">Generate ID Card</button>
+        </form>
+    </div>
+  </div>
+
+  <!-- Support Ticket Modal -->
+  <div id="ticketModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('ticketModal')">&times;</span>
+        <h3 style="margin-bottom: 1rem;">Raise Support Ticket</h3>
+        <form id="createTicketForm">
+            <div class="form-group">
+                <label>Subject</label>
+                <input type="text" id="ticketSubject" required>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="ticketDesc" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn-cta" style="width: 100%;">Submit Ticket</button>
+        </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

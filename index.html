@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Harsh Computer Academy — Shape Your Bright Future</title>
+  <meta name="description" content="Harsh Computer Academy - Maharashtra Computer Technical Education Board, Nagpur. ADCA, Tally, Typing courses with 100% Placement.">
+  <meta name="keywords" content="Harsh Computer Academy, ADCA, Tally, Typing, Computer Course Nagpur, 100% Placement">
+  <link rel="icon" href="logo.jpeg" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* --- Home Page Specific Animations --- */
+    @keyframes gradient-text-anim {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes float-hero {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes pulse-glow-btn {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+
+    .hero {
+      /* Updated background for a computer institute theme */
+      background-color: #020617; /* Fallback color in case image doesn't load */
+      background-image: url('home.webp'); /* Replace with your actual hero image path */
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+      color: #ffffff;
+      padding: 8rem 1.5rem 6rem; /* Increased top padding to prevent header overlap */
+      display: flex;
+      align-items: center;
+      min-height: 90vh; /* Ensures the hero section is tall and impactful */
+      background-blend-mode: normal;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      /* Darker, uniform overlay for better readability on a complex background */
+      background: rgba(2, 6, 23, 0.7);
+    }
+
+    .hero-content.container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .hero-inner {
+      display: grid;
+      /* Responsive two-column layout for desktop */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .hero-left {
+      text-align: left;
+    }
+
+    .hero-left h1 {
+      font-size: 3.2rem;
+      /* Gradient Text Effect */
+      background: linear-gradient(to right, #ffffff, #d4af37, #ffffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 200% auto;
+      animation: gradient-text-anim 3s linear infinite;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .hero-features {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+
+    .hero-feature {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      transition: transform 0.3s;
+      animation: float-hero 4s ease-in-out infinite;
+      animation-delay: calc(var(--i, 0) * 0.2s); /* Staggered float if we add --i */
+    }
+    .hero-feature:hover { 
+      transform: translateY(-5px) scale(1.05); 
+      background-color: rgba(212, 175, 55, 0.2); 
+      border-color: var(--primary);
+    }
+
+    .quick-inquiry-container {
+      background-color: rgba(15, 23, 42, 0.65); /* Theme-aligned slate blue */
+      padding: 2rem;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px); /* Enhanced frosted glass effect */
+      width: 100%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .quick-inquiry-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      border-color: var(--primary);
+    }
+
+    .quick-inquiry-container h4 {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      font-size: 1.6rem;
+      font-family: var(--font-serif);
+      color: #fff;
+    }
+
+    .quick-inquiry-form {
+      display: flex;
+      flex-direction: column; /* Stack form fields vertically for a cleaner look */
+      gap: 1.25rem;
+    }
+
+    .quick-inquiry-form .form-group {
+      margin: 0;
+    }
+
+    .quick-inquiry-form input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background-color: rgba(2, 6, 23, 0.7); /* Darker input background for contrast */
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .quick-inquiry-form input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .quick-inquiry-form .btn-cta {
+      padding: 0.85rem 1.5rem;
+      width: 100%;
+      animation: pulse-glow-btn 2s infinite;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive design for all devices */
+    @media (max-width: 992px) {
+      .hero {
+        padding: 4rem 1.5rem;
+        min-height: auto; /* Adjust height for tablets and mobile */
+      }
+
+      .hero-inner {
+        /* Switch to a single-column layout on smaller screens */
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .hero-left {
+        text-align: center; /* Center-align text for better mobile readability */
+      }
+
+      .hero-left h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-features {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-left h1 {
+        font-size: 2.1rem;
+      }
+
+      .quick-inquiry-container {
+        padding: 1.5rem;
+      }
+    }
+
+    .welcome-bar {
+      background-color: #000; /* Black background */
+      color: #fff; /* White text for contrast */
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #333;
+    }
+    .welcome-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .welcome-text {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .welcome-logo img {
+      height: 70px; /* Adjust the height of your logo */
+      vertical-align: middle;
+    }
+    /* Mobile adjustments for Top Bar and Welcome Bar */
+    @media (max-width: 768px) {
+      .welcome-text {
+        font-size: 1.1rem;
+        margin-bottom: 0;
+      }
+    }
+
+    /* --- Enhanced Section Animations --- */
+    .highlights .card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .highlights .card:hover {
+      transform: translateY(-15px);
+      border-color: var(--primary);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+    .highlights .card h3 {
+      transition: color 0.3s;
+    }
+    .highlights .card:hover h3 {
+      color: var(--primary);
+    }
+
+    .fleet-item {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .fleet-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .fleet-item img {
+      transition: transform 0.5s ease;
+    }
+    .fleet-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .choice-item i {
+      transition: transform 0.6s ease;
+    }
+    .choice-item:hover i {
+      transform: rotateY(360deg) scale(1.2);
+      color: var(--secondary);
+    }
+
+    /* Clients Section */
+    .clients-section {
+      padding: 6rem 1.5rem;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01) 0%, rgba(255,255,255,0.03) 100%);
+      overflow: hidden;
+    }
+    .clients-section::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80%; height: 80%;
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .client-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 2rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .client-logo {
+      max-width: 120px;
+      height: auto;
+    }
+    @media (max-width: 768px) {
+      .clients-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      .client-logo {
+        max-width: 80px;
+      }
+    }
+  </style>
+</head>
+<body class="theme-professional">
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/nikair_in?igsh=NmdkOWxta2R5dWFq" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/nikair/?trk=public_profile-settings_edit-profile-content&amp;originalSubdomain=in" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+      <div class="top-bar-right">
+        <a href="tel:+919511718139"><i class="fas fa-phone"></i> +91 9511718139</a>
+        <a href="tel:+918552850748" style="margin-left: 10px;"><i class="fas fa-phone"></i> +91 8552850748</a>
+      </div>
+    </div>
+  </div>
+  <div class="welcome-bar">
+    <div class="welcome-bar-inner">
+      <p class="welcome-text">Harsh Computer Academy</p>
+      <div class="welcome-logo">
+        <a href="index.html">
+          <!-- Replace 'logo.png' with the path to your logo image -->
+          <img src="logo.jpeg" alt="Harsh Computer Academy Logo">
+        </a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header" data-aos="fade-down">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Harsh Computer Academy</a>
+      <button class="nav-toggle" aria-label="toggle navigation">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Courses</a>
+        <div class="nav-item">
+          <a href="#" class="dropdown-toggle">Franchise <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i></a>
+          <div class="dropdown-menu">
+            <a href="franchise-info.html">Information</a>
+            <a href="franchise-apply.html">Application Form</a>
+            <a href="franchise-login.html">Partner Login</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="student-zone.html" class="dropdown-toggle">Student Zone <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i></a>
+          <div class="dropdown-menu">
+            <a href="login.html">Student Login</a>
+            <a href="student-enquiry.html">Online Enquiry</a>
+            <a href="student-admission.html">Online Admission</a>
+            <a href="student-verification.html">Registration Verification</a>
+            <a href="certificate-verification.html">Certificate Verification</a>
+            <a href="admit-card.html">Admit Card</a>
+            <a href="marksheet.html">Marksheet</a>
+          </div>
+        </div>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="btn-primary" style="margin-left: 1rem;">Student Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content container">
+        <div class="hero-inner">
+          <div class="hero-left" data-aos="fade-right" data-aos-duration="1000">
+            <h1>Shape Your Bright Future With Harsh Academy</h1>
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Maharashtra Computer Technical Education Board, Nagpur</h3>
+            <p class="hero-sub">🌧️ <strong>MONSOON OFFER FOR ADCA COURSE</strong><br>Get Typing Free! <br>Fees: <span style="text-decoration: line-through; color: #aaa;">Rs. 18000/-</span> <span style="color: var(--secondary); font-weight: bold; font-size: 1.2em;">Rs. 12000/-</span></p>
+
+            <div class="hero-features">
+              <span class="hero-feature" style="--i:1">✔ 100% Placement</span>
+              <span class="hero-feature" style="--i:2">✔ Free Bag & Notes</span>
+              <span class="hero-feature" style="--i:3">✔ Student Login</span>
+              <span class="hero-feature" style="--i:4">✔ Online Exams</span>
+            </div>
+            <a href="contact.html" class="btn-cta">Contact Us</a>
+          </div>
+          <div class="quick-inquiry-container" data-aos="fade-left" data-aos-duration="1000">
+            <h4>Quick Enquiry</h4>
+            <form class="quick-inquiry-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+              <div class="form-group">
+                <input type="text" id="quick-name" name="name" placeholder="Name *" required>
+              </div>
+              <div class="form-group">
+                <input type="tel" id="quick-phone" name="phone" placeholder="Phone No. *" required>
+              </div>
+              <input type="hidden" name="_subject" value="New Quick Inquiry from Website!">
+              <input type="hidden" name="_next" value="https://your-domain.com/thanks.html"> <!-- Replace with your live domain -->
+              <button type="submit" class="btn-cta">Submit</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expert Slider / Feature Section -->
+    <section class="expert-slider-section">
+      <div class="container">
+        <div class="expert-slider-container" data-aos="zoom-in">
+          <button class="slider-arrow prev" onclick="moveExpertSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+          
+          <div class="expert-slider-wrapper">
+            <!-- Slide 1 -->
+            <div class="expert-slide active">
+              <div class="expert-slide-left">
+                <h2>Learn Computer Skills at <br><span style="color: #f59e0b;">Harsh Computer Academy</span></h2>
+              </div>
+              <div class="expert-slide-right">
+                <div class="feature-icon-box">
+                  <div class="icon-circle"><i class="fas fa-book"></i></div>
+                  <span>Courses</span>
+                </div>
+                <div class="feature-icon-box">
+                  <div class="icon-circle"><i class="fas fa-chalkboard-teacher"></i></div>
+                  <span>Franchise</span>
+                </div>
+                <div class="feature-icon-box">
+                  <div class="icon-circle"><i class="fas fa-certificate"></i></div>
+                  <span>Certification</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="expert-slide">
+              <div class="expert-slide-left">
+                <h2>100% Job Placement <br><span style="color: #f59e0b;">Assistance Guaranteed</span></h2>
+              </div>
+              <div class="expert-slide-right">
+                <div class="feature-icon-box">
+                  <div class="icon-circle"><i class="fas fa-briefcase"></i></div>
+                  <span>Jobs</span>
+                </div>
+                <div class="feature-icon-box">
+                  <div class="icon-circle"><i class="fas fa-user-tie"></i></div>
+                  <span>Interview</span>
+                </div>
+                <div class="feature-icon-box">
+                  <div class="icon-circle"><i class="fas fa-handshake"></i></div>
+                  <span>Success</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="slider-arrow next" onclick="moveExpertSlide(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights">
+      <div class="card" data-aos="flip-left" data-aos-delay="100">
+        <h3>ADCA Course Offer</h3>
+        <p>Enroll now for just <strong>Rs. 12000/-</strong> (was Rs. 18000/-) and get Typing Course absolutely FREE.</p>
+      </div>
+      <div class="card" data-aos="flip-left" data-aos-delay="200">
+        <h3>Free Student Benefits</h3>
+        <p>Free Bag, Tally Notes, Student Login, Online Registration, and Exam Practice Material.</p>
+      </div>
+      <div class="card" data-aos="flip-left" data-aos-delay="300">
+        <h3>100% Placement</h3>
+        <p>We ensure 100% placement assistance for our students to kickstart their careers.</p>
+      </div>
+    </section>
+
+    <section class="fleet">
+      <h2>Our Courses</h2>
+
+      <div class="fleet-grid">
+        <article class="fleet-item" data-aos="zoom-in" data-aos-delay="100">
+          <img src="TYPING.png" alt="Typing Course">
+          <div class="fleet-item-content">
+            <h4>Typing Course</h4>
+            <p class="car-description">Master touch typing with speed and accuracy. Essential for data entry and office jobs. Free with ADCA.</p>
+            <a href="contact.html" class="btn-more-info" style="margin-top: auto;">Enquire Now</a>
+          </div>
+        </article>
+        
+        <article class="fleet-item" data-aos="zoom-in" data-aos-delay="200">
+          <img src="TELLY.jpg" alt="Tally Course">
+          <div class="fleet-item-content">
+            <h4>Tally Prime + GST</h4>
+            <p class="car-description">Complete accounting with Tally Prime and GST compliance. Free Tally Notes included.</p>
+            <a href="contact.html" class="btn-more-info" style="margin-top: auto;">Enquire Now</a>
+          </div>
+        </article>
+
+        <article class="fleet-item" data-aos="zoom-in" data-aos-delay="250">
+          <img src="PRATICE.png" alt="Exam Practice">
+          <div class="fleet-item-content">
+            <h4>Online Exam Practice</h4>
+            <p class="car-description">Access our online portal for exam practice and study materials. Student Login provided free.</p>
+            <a href="login.html" class="btn-more-info" style="margin-top: auto;">Student Login</a>
+          </div>
+        </article>
+
+        <article class="fleet-item" data-aos="zoom-in">
+          <img src="MS.png" alt="MS Office">
+          <div class="fleet-item-content">
+            <h4>MS Office</h4>
+            <p class="car-description">Master Microsoft Word, Excel, PowerPoint, and Outlook for professional office work.</p>
+            <a href="contact.html" class="btn-more-info" style="margin-top: auto;">Enquire Now</a>
+          </div>
+        </article>
+
+        <article class="fleet-item" data-aos="zoom-in">
+          <img src="BS.jpg" alt="Basic Computer">
+          <div class="fleet-item-content">
+            <h4>Basic Computer</h4>
+            <p class="car-description">Learn the fundamentals of computers, operating systems, and internet usage.</p>
+            <a href="contact.html" class="btn-more-info" style="margin-top: auto;">Enquire Now</a>
+          </div>
+        </article>
+
+        <article class="fleet-item" data-aos="zoom-in">
+          <img src="DCA.webp" alt="DCA">
+          <div class="fleet-item-content">
+            <h4>DCA</h4>
+            <p class="car-description">Diploma in Computer Applications. Covers basics, MS Office, and Internet applications.</p>
+            <a href="contact.html" class="btn-more-info" style="margin-top: auto;">Enquire Now</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section class="industries-section" style="padding: 4rem 1.5rem; background: rgba(255,255,255,0.02);">
+      <div class="container">
+        <h2 data-aos="fade-up" style="text-align: center; margin-bottom: 2rem;">Why Join Harsh Academy?</h2>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem;" data-aos="fade-up">
+          <span class="hero-feature">Maharashtra Computer Technical Education Board</span>
+          <span class="hero-feature">Online Registration</span>
+          <span class="hero-feature">Study Material Included</span>
+          <span class="hero-feature">Exam Practice Online</span>
+          <span class="hero-feature">100% Placement</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+      <div class="container">
+        <h2>Why Choose Harsh Academy?</h2>
+        <p class="lead">Quality Education. Affordable Fees. Guaranteed Success.</p>
+        <div class="choice-grid">
+          <div class="choice-item" data-aos="fade-up" data-aos-delay="100">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Affordable Fees</h3>
+            <p>Get the best computer education at discounted rates. ADCA @ Rs. 12000/-</p>
+          </div>
+          <div class="choice-item" data-aos="fade-up" data-aos-delay="200">
+            <i class="fas fa-user-shield"></i>
+            <h3>Certified Courses</h3>
+            <p>Recognized by Maharashtra Computer Technical Education Board.</p>
+          </div>
+          <div class="choice-item" data-aos="fade-up" data-aos-delay="300">
+            <i class="fas fa-chart-line"></i>
+            <h3>Career Growth</h3>
+            <p>We provide 100% placement assistance to help you start your career.</p>
+          </div>
+          <div class="choice-item" data-aos="fade-up" data-aos-delay="400">
+            <i class="fas fa-handshake"></i>
+            <h3>Student Support</h3>
+            <p>Free bags, notes, and online login for all registered students.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://source.unsplash.com/1600x600/?business,meeting') no-repeat center center/cover; background-attachment: fixed;">
+      <div class="container" data-aos="zoom-in">
+        <h2 style="color: #fff;">Ready to Start Your Career?</h2>
+        <p>Join Harsh Computer Academy today and get the Monsoon Offer!</p>
+        <a href="contact.html" class="btn-cta">Contact Us</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col contact-col" data-aos="fade-up">
+          <h4>Contact Us</h4>
+          <address class="contact-list">
+            Gulmohar Nagar, Near Netaji Subhashchandra Bose School,<br>
+            Bharatwada, Nagpur - 440024
+          </address>
+          <p>
+            <a href="tel:+919511718139">+91 9511718139</a>, <a href="tel:+918552850748">+91 8552850748</a>
+          </p>
+          <p><a href="http://www.raghuveersinghparmar.co" target="_blank">www.raghuveersinghparmar.co</a></p>
+        </div>
+
+        <div class="footer-col useful-links" data-aos="fade-up" data-aos-delay="100">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col about-col" data-aos="fade-up" data-aos-delay="200">
+          <h4>About</h4>
+          <p class="lead">Harsh Computer Academy offers top-notch technical education with 100% placement assistance. Affiliated with Maharashtra Computer Technical Education Board.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <small>&copy; <span id="year"></span> Harsh Computer Academy — All rights reserved.</small>
+        <small>Website: <a href="http://www.raghuveersinghparmar.co" target="_blank">www.raghuveersinghparmar.co</a></small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+
+    function openWhatsApp(button) {
+        const businessNumber = '919511718139'; 
+        const message = `Hello Harsh Academy, I am interested in your courses.`;
+        const encodedMessage = encodeURIComponent(message);
+        const whatsappUrl = `https://wa.me/${businessNumber}?text=${encodedMessage}`;
+
+        window.open(whatsappUrl, '_blank');
+    }
+  </script>
+
+  <div class="fixed-buttons">
+    <a href="https://wa.me/919511718139" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="tel:+919511718139" class="call-btn"><i class="fas fa-phone"></i></a>
+  </div>
+</body>
+</html>

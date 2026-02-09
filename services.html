@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Courses — Harsh Computer Academy</title>
+  <meta name="description" content="Courses offered by Harsh Computer Academy: ADCA, Tally, Typing, Programming.">
+  <meta name="keywords" content="ADCA, Tally, Typing, Computer Courses, Nagpur">
+  <link rel="icon" href="Gemini_Generated_Image_fmyokifmyokifmyo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Extra decoration for services page */
+    /* Animations */
+    @keyframes float-slow {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(0, -20px); }
+      100% { transform: translate(0, 0); }
+    }
+    @keyframes pulse-glow {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+      70% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+    @keyframes gradient-text {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes rubberBand {
+      0% { transform: scale3d(1, 1, 1); }
+      30% { transform: scale3d(1.25, 0.75, 1); }
+      40% { transform: scale3d(0.75, 1.25, 1); }
+      50% { transform: scale3d(1.15, 0.85, 1); }
+      65% { transform: scale3d(0.95, 1.05, 1); }
+      75% { transform: scale3d(1.05, 0.95, 1); }
+      100% { transform: scale3d(1, 1, 1); }
+    }
+
+    .services-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Hero Enhancements */
+    .services-hero {
+      position: relative;
+      overflow: hidden;
+    }
+    .services-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);
+      z-index: 1;
+    }
+    .services-hero .hero-content {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 3rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .services-hero h1 {
+      background: linear-gradient(to right, #fff, #d4af37, #fff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradient-text 5s ease infinite;
+    }
+
+    /* Service Card Enhancements */
+    .service-card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .service-card:hover {
+      transform: translateY(-15px) scale(1.03);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      border-color: var(--primary);
+      z-index: 10;
+    }
+    .service-card-img img {
+      transition: transform 0.8s ease;
+    }
+    .service-card:hover .service-card-img img {
+      transform: scale(1.15) rotate(2deg);
+    }
+    .service-icon-float {
+      animation: float-slow 4s ease-in-out infinite;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .service-card:hover .service-icon-float {
+      background-color: var(--secondary);
+      transform: rotate(360deg) scale(1.2);
+      animation: none;
+    }
+
+    /* Background Blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.3;
+      animation: float-slow 10s infinite alternate;
+    }
+    .blob-1 { top: 0; left: 0; width: 500px; height: 500px; background: var(--primary); }
+    .blob-2 { bottom: 0; right: 0; width: 600px; height: 600px; background: var(--secondary); animation-delay: -5s; }
+    .blob-3 { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; background: #5856d6; opacity: 0.15; }
+
+    /* Process Section Enhancements */
+    .process-step {
+      position: relative;
+      padding: 2rem;
+      border-radius: 15px;
+      transition: background 0.3s;
+    }
+    .process-step:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .process-icon {
+      width: 80px;
+      height: 80px;
+      line-height: 80px;
+      background: rgba(212, 175, 55, 0.1);
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      transition: all 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .process-step:hover .process-icon {
+      transform: scale(1.1) rotate(10deg);
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 0 0 10px rgba(212, 175, 55, 0.2);
+      animation: pulse-glow 2s infinite;
+    }
+
+    /* Why Choose Hover */
+    .choice-item:hover i {
+      animation: rubberBand 1s;
+    }
+  </style>
+</head>
+<body class="theme-professional">
+  <!-- Logo Section -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/nikair_in?igsh=NmdkOWxta2R5dWFq" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/nikair/?trk=public_profile-settings_edit-profile-content&amp;originalSubdomain=in" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+      <div class="top-bar-right">
+        <a href="tel:+919511718139"><i class="fas fa-phone"></i> +91 9511718139</a>
+        <a href="tel:+918552850748" style="margin-left: 10px;"><i class="fas fa-phone"></i> +91 8552850748</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header" data-aos="fade-down">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Harsh Computer Academy</a>
+      <button class="nav-toggle" aria-label="toggle navigation">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html" class="active">Courses</a>
+        <div class="nav-item">
+          <a href="#" class="dropdown-toggle">Franchise <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i></a>
+          <div class="dropdown-menu">
+            <a href="franchise-info.html">Information</a>
+            <a href="franchise-apply.html">Application Form</a>
+            <a href="franchise-login.html">Partner Login</a>
+          </div>
+        </div>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <header class="services-hero" id="services-hero-bg" style="background-image: url('https://source.unsplash.com/1600x900/?teamwork,office');">
+      <div class="hero-content" data-aos="fade-up">
+        <h1>Our Courses</h1>
+        <p class="lead">Harsh Computer Academy offers a wide range of computer courses designed to make you industry-ready. From basic computing to advanced programming, we have it all.</p>
+        <a href="#expertise" class="btn-cta" style="margin-top: 1rem;">View All Courses</a>
+      </div>
+    </header>
+
+    <!-- New Expertise Section -->
+    <section class="services-section" id="expertise">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 3rem;" data-aos="fade-up">
+          <h2>Our Top Courses</h2>
+          <p class="lead">Professional training with 100% placement assistance.</p>
+        </div>
+        
+        <div class="services-grid">
+          <!-- Service 3 -->
+          <div class="service-card" data-aos="zoom-in-up" data-aos-delay="200">
+            <div class="service-card-img">
+              <img src="TYPING.png" alt="Typing">
+            </div>
+            <div class="service-icon-float"><i class="fas fa-keyboard"></i></div>
+            <div class="service-card-content">
+              <h3>Typing Course</h3>
+              <p>English and Hindi typing courses to improve your speed and accuracy. Essential for government and private sector jobs.</p>
+              <a href="contact.html" class="btn-more-info" style="margin-top: auto;">Enroll Now</a>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="service-card" data-aos="zoom-in-up" data-aos-delay="300">
+            <div class="service-card-img">
+              <img src="Tally & Accounting.png" alt="Tally">
+            </div>
+            <div class="service-icon-float"><i class="fas fa-calculator"></i></div>
+            <div class="service-card-content">
+              <h3>Tally Prime + GST</h3>
+              <p>Complete accounting solution with GST. Learn to manage business accounts professionally.</p>
+              <a href="contact.html" class="btn-more-info" style="margin-top: auto;">Enroll Now</a>
+            </div>
+          </div>
+
+          <!-- MS Office -->
+          <div class="service-card" data-aos="zoom-in-up">
+            <div class="service-card-img">
+              <img src="MS.png" alt="MS Office">
+            </div>
+            <div class="service-icon-float"><i class="fas fa-file-alt"></i></div>
+            <div class="service-card-content">
+              <h3>MS Office</h3>
+              <p>Expert training in Word, Excel, PowerPoint. Essential for every office job.</p>
+              <a href="contact.html" class="btn-more-info" style="margin-top: auto;">Enroll Now</a>
+            </div>
+          </div>
+
+          <!-- Basic Computer -->
+          <div class="service-card" data-aos="zoom-in-up">
+            <div class="service-card-img">
+              <img src="BS.jpg" alt="Basic Computer">
+            </div>
+            <div class="service-icon-float"><i class="fas fa-mouse"></i></div>
+            <div class="service-card-content">
+              <h3>Basic Computer</h3>
+              <p>Start from scratch. Learn how to operate a computer and use the internet effectively.</p>
+              <a href="contact.html" class="btn-more-info" style="margin-top: auto;">Enroll Now</a>
+            </div>
+          </div>
+
+          <!-- DCA -->
+          <div class="service-card" data-aos="zoom-in-up">
+            <div class="service-card-img">
+              <img src="DCA.webp" alt="DCA">
+            </div>
+            <div class="service-icon-float"><i class="fas fa-scroll"></i></div>
+            <div class="service-card-content">
+              <h3>DCA</h3>
+              <p>Diploma in Computer Applications. A perfect foundational course for beginners.</p>
+              <a href="contact.html" class="btn-more-info" style="margin-top: auto;">Enroll Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Process Section -->
+    <section class="process-section">
+      <div class="container">
+        <h2 data-aos="fade-down">Student Benefits</h2>
+        <p class="lead" data-aos="fade-up">What you get when you join Harsh Academy.</p>
+        
+        <div class="process-grid">
+          <div class="process-step" data-aos="zoom-in" data-aos-delay="100">
+            <div class="process-icon"><i class="fas fa-gift"></i></div>
+            <h4>Free Bag & Notes</h4>
+            <p>Get a complimentary bag and study materials with your admission.</p>
+          </div>
+          <div class="process-step" data-aos="zoom-in" data-aos-delay="200">
+            <div class="process-icon"><i class="fas fa-user-lock"></i></div>
+            <h4>Student Login</h4>
+            <p>Access your personal dashboard for notes and updates.</p>
+          </div>
+          <div class="process-step" data-aos="zoom-in" data-aos-delay="300">
+            <div class="process-icon"><i class="fas fa-laptop"></i></div>
+            <h4>Online Exams</h4>
+            <p>Practice with our online exam portal to get exam-ready.</p>
+          </div>
+          <div class="process-step" data-aos="zoom-in" data-aos-delay="400">
+            <div class="process-icon"><i class="fas fa-check-circle"></i></div>
+            <h4>100% Placement</h4>
+            <p>We help you find the right job after course completion.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose -->
+    <section class="why-choose">
+      <div class="container">
+        <h2>Why Choose Harsh Academy?</h2>
+        <p class="lead">We are committed to providing superior education quality. Here’s what sets us apart:</p>
+        <div class="choice-grid">
+          <div class="choice-item" data-aos="flip-left" data-aos-delay="100">
+            <i class="fas fa-check-circle"></i>
+            <h3>Expert Faculty</h3>
+            <p>Learn from experienced professionals in the field.</p>
+          </div>
+          <div class="choice-item" data-aos="flip-left" data-aos-delay="200">
+            <i class="fas fa-user-shield"></i>
+            <h3>Practical Training</h3>
+            <p>Focus on hands-on training for real-world skills.</p>
+          </div>
+          <div class="choice-item" data-aos="flip-left" data-aos-delay="300">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Convenient Location</h3>
+            <p>Located centrally in Gulmohar Nagar, Nagpur.</p>
+          </div>
+          <div class="choice-item" data-aos="flip-left" data-aos-delay="400">
+            <i class="fas fa-cogs"></i>
+            <h3>Affordable Fees</h3>
+            <p>Quality education at prices that fit your budget.</p>
+          </div>
+          <div class="choice-item" data-aos="flip-left" data-aos-delay="500">
+            <i class="fas fa-clock"></i>
+            <h3>Flexible Batches</h3>
+            <p>Morning and evening batches available for your convenience.</p>
+          </div>
+          <div class="choice-item" data-aos="flip-left" data-aos-delay="600">
+            <i class="fas fa-handshake"></i>
+            <h3>Job Assistance</h3>
+            <p>Dedicated placement cell to help you get hired.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA + Contact -->
+    <section class="testimonial-section">
+      <div class="container">
+        <h2>What Our Customers Say</h2>
+        <p class="lead">We take pride in our work. Here's what our clients say.</p>
+        <div class="testimonial-grid">
+          <div class="testimonial-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="testimonial-content">
+              <p>"The ADCA course is excellent. The free typing course really helped me improve my speed."</p>
+            </div>
+            <div class="testimonial-author">
+              <img src="360_F_367709147_W4Q2pRjMcz7jUkuH4e1BIhmtCDceu3FH.jpg" alt="R. K. Sharma">
+              <div class="author-details">
+                <strong>R. Singh</strong>
+                <span>Student</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="testimonial-content">
+              <p>"Great faculty and supportive environment. I got placed immediately after completing my Tally course."</p>
+            </div>
+            <div class="testimonial-author">
+              <img src="happy-brunette-woman-confident-with-natural-hair-feeling-satisfied_482257-87906.jpg" alt="Priya Singh">
+              <div class="author-details">
+                <strong>P. Patel</strong>
+                <span>Accountant</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-item" data-aos="fade-up" data-aos-delay="300">
+            <div class="testimonial-content">
+              <p>"The online exam practice portal is very useful. It helped me clear my exams with good marks."</p>
+            </div>
+            <div class="testimonial-author">
+              <img src="11111 images.jpg" alt="Amit Kumar">
+              <div class="author-details">
+                <strong>A. Kumar</strong>
+                <span>Student</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cta-section" data-aos="zoom-in">
+      <div class="container">
+        <h2>Ready to Join?</h2>
+        <p>Contact us today to secure your seat in the upcoming batch.</p>
+        <a href="contact.html" class="btn-cta">Contact Us</a>
+      </div>
+    </section>
+    <section class="booking-section">
+    <div class="container">
+      <h2>Quick Enquiry</h2>
+      <p>Fill out the form below to get in touch with us.</p>
+      <form class="booking-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-aos="zoom-in-up">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pickup">Subject</label>
+            <input type="text" id="pickup" name="subject" placeholder="Subject" required>
+          </div>
+          <div class="form-group">
+            <label for="drop">Message</label>
+            <input type="text" id="drop" name="message" placeholder="Your Message" required>
+          </div>
+        </div>
+        <input type="hidden" name="_subject" value="New Enquiry from Services Page!">
+        <input type="hidden" name="_next" value="/thanks.html"> <!-- Success page -->
+        <button type="submit" class="btn-cta">Send Enquiry</button>
+      </form>
+    </div>
+  </section>
+  </main>
+  
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col contact-col" data-aos="fade-up">
+          <h4>Contact Us</h4>
+          <address class="contact-list">
+            Gulmohar Nagar, Near Netaji Subhashchandra Bose School,<br>
+            Bharatwada, Nagpur - 440024
+          </address>
+          <p>
+            <a href="tel:+919511718139">+91 9511718139</a>
+          </p>
+          <p><a href="http://www.raghuveersinghparmar.co" target="_blank">www.raghuveersinghparmar.co</a></p>
+        </div>
+
+        <div class="footer-col useful-links" data-aos="fade-up" data-aos-delay="100">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col about-col" data-aos="fade-up" data-aos-delay="200">
+          <h4>About</h4>
+          <p class="lead">Harsh Computer Academy offers top-notch technical education with 100% placement assistance. Affiliated with Maharashtra Computer Technical Education Board.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <small>&copy; <span id="year"></span> Harsh Computer Academy — All rights reserved.</small>
+        <small>Website: <a href="http://www.raghuveersinghparmar.co" target="_blank">www.raghuveersinghparmar.co</a></small>
+      </div>
+    </div>
+  </footer>
+  
+
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  </script>
+
+  <div class="fixed-buttons">
+    <a href="https://wa.me/919511718139" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="tel:+919511718139" class="call-btn"><i class="fas fa-phone"></i></a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Panel — Harsh Computer Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-professional">
+  
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand" style="margin-bottom: 2rem; padding-left: 1rem;">Admin Panel</div>
+      <ul class="sidebar-menu">
+        <li><a href="#" class="nav-link active" data-target="section-overview"><i class="fas fa-tachometer-alt"></i> Overview</a></li>
+        <li><a href="#" class="nav-link" data-target="section-students"><i class="fas fa-users"></i> Manage Students</a></li>
+        <li><a href="#" class="nav-link" data-target="section-attendance"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+        <li><a href="#" class="nav-link" data-target="section-mqs"><i class="fas fa-file-alt"></i> MQS Exams</a></li>
+        <li><a href="#" class="nav-link" data-target="section-franchise"><i class="fas fa-building"></i> Manage Franchise</a></li>
+        <li><a href="#" class="nav-link" data-target="section-materials"><i class="fas fa-cloud-upload-alt"></i> Upload Materials</a></li>
+        <li><a href="#" class="nav-link" data-target="section-fees"><i class="fas fa-rupee-sign"></i> Fees & Payments</a></li>
+        <li><a href="#" class="nav-link" data-target="section-certificates"><i class="fas fa-certificate"></i> Certificates</a></li>
+        <li><a href="#" class="nav-link" data-target="section-transcripts"><i class="fas fa-file-alt"></i> Transcripts</a></li>
+        <li><a href="#" class="nav-link" data-target="section-idcards"><i class="fas fa-id-card"></i> ID Cards</a></li>
+        <li><a href="#" class="nav-link" data-target="section-support"><i class="fas fa-headset"></i> Support</a></li>
+        <li><a href="#" class="nav-link" data-target="section-courses"><i class="fas fa-layer-group"></i> Courses & Batches</a></li>
+        <li><a href="#" class="nav-link" data-target="section-history"><i class="fas fa-history"></i> Login History</a></li>
+        <li><a href="index.html" style="color: var(--accent);"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <header class="dashboard-header">
+        <h2 style="color: var(--heading);">Admin Overview</h2>
+        <div id="header-actions">
+            <!-- Dynamic buttons will appear here based on section -->
+        </div>
+      </header>
+
+      <!-- SECTION: OVERVIEW -->
+      <div id="section-overview" class="admin-section active">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Total Students</h3>
+                    <p id="stat-total-students">0</p>
+                </div>
+                <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Active Courses</h3>
+                    <p id="stat-active-courses">0</p>
+                </div>
+                <div class="stat-icon" style="color: var(--secondary); background: rgba(245, 158, 11, 0.1);"><i class="fas fa-book-open"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Total Fees</h3>
+                    <p id="stat-total-fees">₹0</p>
+                </div>
+                <div class="stat-icon" style="color: #2ecc71; background: rgba(46, 204, 113, 0.1);"><i class="fas fa-rupee-sign"></i></div>
+            </div>
+        </div>
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Quick Actions</h3>
+        <div style="display: flex; gap: 1rem;">
+            <button class="btn-cta" onclick="openModal('studentModal')">+ Add Student</button>
+            <button class="btn-secondary" onclick="openModal('courseModal')">+ Add Course</button>
+        </div>
+      </div>
+
+      <!-- SECTION: MANAGE STUDENTS -->
+      <div id="section-students" class="admin-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--heading);">Student List</h3>
+            <button class="btn-cta" onclick="openModal('studentModal')">+ Add New Student</button>
+        </div>
+        <div class="table-container" style="overflow-x: auto;">
+            <table class="admin-table" style="min-width: 800px;">
+            <thead>
+                <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Fees (Paid/Total)</th>
+                <th>Status</th>
+                <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="students-table-body">
+                <!-- Dynamic Content -->
+            </tbody>
+            </table>
+        </div>
+      </div>
+
+      <!-- SECTION: ATTENDANCE -->
+      <div id="section-attendance" class="admin-section">
+        <div class="attendance-card">
+            <div class="attendance-header">
+                <h3><i class="fas fa-calendar-check" style="color: var(--primary); margin-right: 0.5rem;"></i> Mark Attendance</h3>
+            </div>
+            <div class="attendance-filters">
+                <div class="form-group">
+                    <label><i class="far fa-calendar-alt"></i> Select Date</label>
+                    <input type="date" id="attDate" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-book"></i> Select Course</label>
+                    <select id="attCourse">
+                        <option value="">Select Course</option>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Select Student (Optional)</label>
+                    <select id="attStudent">
+                        <option value="">All Students</option>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button class="btn-cta" onclick="loadAttendanceSheet('admin')" style="width: 100%;"><i class="fas fa-search"></i> Load Students</button>
+                </div>
+            </div>
+        </div>
+        <div id="attendance-sheet-container" style="display:none;">
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendance-table-body"></tbody>
+                </table>
+            </div>
+            <button class="btn-cta" style="margin-top: 1.5rem; float: right;" onclick="saveAttendance('admin')"><i class="fas fa-save"></i> Save Attendance Record</button>
+        </div>
+      </div>
+
+      <!-- SECTION: MQS EXAMS -->
+      <div id="section-mqs" class="admin-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--heading);">MQS Exam Management</h3>
+            <button class="btn-cta" onclick="openExamModal()">+ Create New Exam</button>
+        </div>
+        
+        <div class="form-tabs" style="margin-bottom: 1.5rem;">
+            <button class="tab-btn active" onclick="switchAdminMqsTab('exams')">All Exams</button>
+            <button class="tab-btn" onclick="switchAdminMqsTab('approvals')">Result Approvals</button>
+        </div>
+
+        <div id="admin-mqs-exams-list">
+            <!-- Dynamic Exam Cards -->
+        </div>
+
+        <div id="admin-mqs-approvals-list" style="display: none;">
+            <!-- Dynamic Result Approval Cards -->
+        </div>
+      </div>
+
+      <!-- SECTION: MANAGE FRANCHISE -->
+      <div id="section-franchise" class="admin-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--heading);">Franchise List</h3>
+            <button class="btn-cta" onclick="openModal('franchiseModal')">+ Add New Franchise</button>
+        </div>
+        <div class="table-container" style="overflow-x: auto;">
+            <table class="admin-table" style="min-width: 800px;">
+            <thead>
+                <tr>
+                <th>ID</th>
+                <th>Center Name</th>
+                <th>Owner</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="franchise-table-body">
+                <!-- Dynamic Content -->
+            </tbody>
+            </table>
+        </div>
+      </div>
+
+      <!-- SECTION: FEES & PAYMENTS -->
+      <div id="section-fees" class="admin-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Fees Management</h3>
+        <div class="table-container" style="overflow-x: auto;">
+            <table class="admin-table" style="min-width: 800px;">
+            <thead>
+                <tr>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Total Fees</th>
+                <th>Paid</th>
+                <th>Pending</th>
+                <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="fees-table-body">
+                <!-- Dynamic Content -->
+            </tbody>
+            </table>
+        </div>
+      </div>
+
+      <!-- SECTION: CERTIFICATES -->
+      <div id="section-certificates" class="admin-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Certificate Management</h3>
+        <div id="certificates-list">
+            <!-- Dynamic Content -->
+            <p style="color: var(--text-muted);">No pending certificate requests.</p>
+        </div>
+      </div>
+
+      <!-- SECTION: TRANSCRIPTS -->
+      <div id="section-transcripts" class="admin-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--heading);">Transcript Management</h3>
+            <button class="btn-cta" onclick="openModal('transcriptModal')">+ Generate Transcript</button>
+        </div>
+        <div class="table-container">
+            <table class="admin-table">
+                <thead><tr><th>Student</th><th>Course</th><th>Grade</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="admin-transcript-table"></tbody>
+            </table>
+        </div>
+      </div>
+
+      <!-- SECTION: ID CARDS -->
+      <div id="section-idcards" class="admin-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--heading);">ID Card Management</h3>
+            <button class="btn-cta" onclick="openModal('idCardModal')">+ Issue ID Card</button>
+        </div>
+        <div class="table-container">
+            <table class="admin-table">
+                <thead><tr><th>Student</th><th>ID</th><th>Validity</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="admin-idcard-table"></tbody>
+            </table>
+        </div>
+      </div>
+
+      <!-- SECTION: SUPPORT -->
+      <div id="section-support" class="admin-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Support Tickets</h3>
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr><th>ID</th><th>Subject</th><th>From</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="support-table-body">
+                    <!-- Dynamic Content -->
+                </tbody>
+            </table>
+        </div>
+      </div>
+
+      <!-- SECTION: UPLOAD MATERIALS -->
+      <div id="section-materials" class="admin-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--heading);">Study Materials</h3>
+            <button class="btn-cta" onclick="openModal('materialModal')"><i class="fas fa-cloud-upload-alt"></i> Upload New</button>
+        </div>
+        <div id="materials-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem;">
+            <!-- Dynamic Content -->
+        </div>
+      </div>
+
+      <!-- SECTION: COURSES -->
+      <div id="section-courses" class="admin-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--heading);">Courses & Batches</h3>
+            <button class="btn-cta" onclick="openModal('courseModal')">+ Add Course</button>
+        </div>
+        <div id="courses-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+            <!-- Dynamic Content -->
+        </div>
+      </div>
+
+      <!-- SECTION: HISTORY -->
+      <div id="section-history" class="admin-section">
+        <h3>Login History</h3>
+        <p style="color: var(--text-muted);">Recent login activities will appear here.</p>
+        <!-- Placeholder for history -->
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODALS -->
+
+  <!-- Add Student Modal -->
+  <div id="studentModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('studentModal')">&times;</span>
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Add / Edit Student</h3>
+        <form id="addStudentForm">
+            <input type="hidden" id="studentId">
+            <div class="modal-form-grid">
+                <div class="form-group full-width">
+                    <label>Full Name</label>
+                    <input type="text" id="sName" required placeholder="Enter student name">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="sMobile" required placeholder="10-digit mobile">
+                </div>
+                <div class="form-group">
+                    <label>Email ID</label>
+                    <input type="email" id="sEmail" required placeholder="student@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="sPassword" required placeholder="Set a secure password">
+                </div>
+                <div class="form-group">
+                    <label>Batch / Time</label>
+                    <input type="text" id="sBatch" placeholder="e.g. Morning 8-9 AM">
+                </div>
+                <div class="form-group full-width">
+                    <label>Course</label>
+                    <select id="sCourse" required>
+                        <option value="">Select Course</option>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                
+                <!-- Fees Section -->
+                <div class="form-group">
+                    <label>Total Fees</label>
+                    <input type="number" id="sTotalFees" required>
+                </div>
+                <div class="form-group">
+                    <label>Fees Paid</label>
+                    <input type="number" id="sPaidFees" required>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label>Status</label>
+                    <select id="sStatus">
+                        <option value="Active">Active</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn-cta" style="width: 100%; margin-top: 1.5rem;">Save Student Details</button>
+        </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Franchise Modal -->
+  <div id="franchiseModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('franchiseModal')">&times;</span>
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Add / Edit Franchise</h3>
+        <form id="addFranchiseForm">
+            <input type="hidden" id="franchiseId">
+            <div class="modal-form-grid">
+                <div class="form-group full-width">
+                    <label>Center Name</label>
+                    <input type="text" id="fCenterName" required placeholder="e.g. Harsh Academy - Nagpur">
+                </div>
+                <div class="form-group">
+                    <label>Owner Name</label>
+                    <input type="text" id="fOwnerName" required placeholder="Owner Name">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="fMobile" required placeholder="10-digit mobile">
+                </div>
+                <div class="form-group full-width">
+                    <label>Location / City</label>
+                    <input type="text" id="fLocation" required placeholder="City, State">
+                </div>
+                
+                <div class="form-group full-width">
+                    <label>Status</label>
+                    <select id="fStatus">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Blocked">Blocked</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn-cta" style="width: 100%; margin-top: 1.5rem;">Save Franchise Details</button>
+        </form>
+    </div>
+  </div>
+
+  <!-- Add Course Modal -->
+  <div id="courseModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('courseModal')">&times;</span>
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Add New Course</h3>
+        <form id="addCourseForm">
+            <div class="form-group">
+                <label>Course Name</label>
+                <input type="text" id="cName" required placeholder="e.g. ADCA">
+            </div>
+            <div class="form-group">
+                <label>Duration</label>
+                <input type="text" id="cDuration" required placeholder="e.g. 12 Months">
+            </div>
+            <div class="form-group">
+                <label>Course Fees</label>
+                <input type="number" id="cFees" required placeholder="e.g. 12000">
+            </div>
+            <button type="submit" class="btn-cta" style="width: 100%;">Add Course</button>
+        </form>
+    </div>
+  </div>
+
+  <!-- Upload Material Modal -->
+  <div id="materialModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('materialModal')">&times;</span>
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Upload Material</h3>
+        <form id="addMaterialForm">
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" id="mTitle" required placeholder="e.g. Tally Notes Chapter 1">
+            </div>
+            <div class="form-group">
+                <label>Type</label>
+                <select id="mType">
+                    <option value="PDF">PDF Document</option>
+                    <option value="Video">Video Link</option>
+                    <option value="Assignment">Assignment</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Link / File URL (Simulated)</label>
+                <input type="text" id="mLink" required placeholder="Paste link here">
+            </div>
+            <div class="form-group">
+                <label>For Course</label>
+                <select id="mCourse" required>
+                    <!-- Populated by JS -->
+                </select>
+            </div>
+            <button type="submit" class="btn-cta" style="width: 100%;">Upload</button>
+        </form>
+    </div>
+  </div>
+
+  <!-- Create Exam Modal -->
+  <div id="examModal" class="modal">
+    <div class="modal-content" style="max-width: 800px;">
+        <span class="close-modal" onclick="closeModal('examModal')">&times;</span>
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Create MQS Exam</h3>
+        <form id="createExamForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Exam Title</label>
+                    <input type="text" id="examTitle" required placeholder="e.g. ADCA Final Exam">
+                </div>
+                <div class="form-group">
+                    <label>Course</label>
+                    <select id="examCourse" required>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+            </div>
+            
+            <div id="questions-container">
+                <!-- 4 Questions will be generated here -->
+            </div>
+
+            <button type="button" class="btn-secondary" onclick="addQuestion()" style="width: 100%; margin-bottom: 1rem; border: 2px dashed var(--border);">+ Add Another Question</button>
+            <button type="submit" class="btn-cta" style="width: 100%;">Save Exam</button>
+        </form>
+    </div>
+  </div>
+
+  <!-- Result Review Modal -->
+  <div id="resultReviewModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('resultReviewModal')">&times;</span>
+        <h3 style="margin-bottom: 1rem;">Review Result</h3>
+        <div id="review-content"></div>
+        <div class="form-group" style="margin-top: 1rem;">
+            <label>Admin Remarks</label>
+            <textarea id="adminRemarks" rows="2"></textarea>
+        </div>
+        <button id="btnApproveResult" class="btn-cta" style="width: 100%;">Approve & Publish</button>
+    </div>
+  </div>
+
+  <!-- Generate Transcript Modal -->
+  <div id="transcriptModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('transcriptModal')">&times;</span>
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Generate Transcript</h3>
+        <form id="generateTranscriptForm">
+            <div class="form-group">
+                <label>Select Student</label>
+                <select id="trStudent" required></select>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Theory Marks (Out of 100)</label>
+                    <input type="number" id="trTheory" required placeholder="0-100">
+                </div>
+                <div class="form-group">
+                    <label>Practical Marks (Out of 100)</label>
+                    <input type="number" id="trPractical" required placeholder="0-100">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Viva / Project (Out of 50)</label>
+                <input type="number" id="trViva" required placeholder="0-50">
+            </div>
+
+            <div class="form-group">
+                <label>Remarks</label>
+                <input type="text" id="trRemarks" placeholder="e.g. Excellent Performance">
+            </div>
+            <button type="submit" class="btn-cta" style="width: 100%;">Generate & Publish</button>
+        </form>
+    </div>
+  </div>
+
+  <!-- Issue ID Card Modal -->
+  <div id="idCardModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('idCardModal')">&times;</span>
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Issue Student ID Card</h3>
+        <form id="issueIdCardForm">
+            <div class="form-group">
+                <label>Select Student</label>
+                <select id="idStudent" required></select>
+            </div>
+            <div class="form-group">
+                <label>Student Photo URL</label>
+                <input type="text" id="idPhoto" placeholder="https://example.com/photo.jpg" value="https://via.placeholder.com/150">
+            </div>
+            <div class="form-group">
+                <label>Valid Till</label>
+                <input type="date" id="idValidity" required>
+            </div>
+            <button type="submit" class="btn-cta" style="width: 100%;">Generate ID Card</button>
+        </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

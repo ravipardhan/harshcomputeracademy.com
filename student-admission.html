@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Online Admission — Harsh Computer Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-professional">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Harsh Computer Academy</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="student-zone.html">Student Zone</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="form-page">
+    <section class="booking-section">
+        <div class="container">
+            <h2>Online Student Admission</h2>
+            <p>Join us today! Fill in your details to apply.</p>
+            <form class="booking-form" action="#" method="POST">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Personal Details</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Father's Name</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea rows="2" required></textarea>
+                </div>
+
+                <h3 style="color: var(--primary); margin-bottom: 1rem; margin-top: 2rem;">Course Details</h3>
+                <div class="form-group">
+                    <label>Select Course</label>
+                    <select required>
+                        <option value="">-- Select --</option>
+                        <option>ADCA</option>
+                        <option>Tally Prime</option>
+                        <option>CCC</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-cta" style="width: 100%;">Submit Application</button>
+            </form>
+        </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Us — Harsh Computer Academy</title>
+  <meta name="description" content="About Harsh Computer Academy - Maharashtra Computer Technical Education Board, Nagpur.">
+  <meta name="keywords" content="About Harsh Academy, Computer Institute Nagpur, Technical Education">
+  <link rel="icon" href="Gemini_Generated_Image_fmyokifmyokifmyo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @keyframes gradient-move {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .about-hero {
+      background: linear-gradient(45deg, rgba(2, 6, 23, 0.85), rgba(212, 175, 55, 0.2)), url('https://source.unsplash.com/1600x900/?business,team');
+      background-size: 200% 200%, cover;
+      background-position: center;
+      animation: gradient-move 15s ease infinite;
+      color: #ffffff;
+      padding: 8rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero h1 {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      animation: fadeInUp 1s ease-out;
+    }
+    .about-content {
+      padding: 5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text h2 {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      color: var(--heading);
+      margin-bottom: 1.5rem;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .about-text p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+    .value-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 15px var(--shadow);
+      transition: transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .value-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      border-color: var(--primary);
+    }
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .value-card:hover::before {
+      transform: scaleX(1);
+    }
+    .value-card i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .value-card:hover i {
+      transform: scale(1.2) rotate(10deg);
+      color: var(--secondary);
+    }
+    .value-card h3 {
+      margin-bottom: 1rem;
+      color: var(--heading);
+    }
+
+    /* Image Wrapper Styling */
+    .about-image-wrapper {
+      position: relative;
+      z-index: 1;
+      padding: 10px;
+    }
+    .about-image-wrapper img {
+      position: relative;
+      z-index: 2;
+      border-radius: 10px;
+      transition: transform 0.5s ease;
+    }
+    .about-image-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      border: 2px solid var(--primary);
+      border-radius: 15px;
+      z-index: 1;
+      transition: transform 0.5s ease;
+    }
+    .about-image-wrapper:hover img {
+      transform: translate(-5px, -5px);
+    }
+    .about-image-wrapper:hover::before {
+      transform: translate(10px, 10px);
+    }
+
+    /* Floating Background Shapes */
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.4;
+      animation: float-shape 10s infinite alternate;
+    }
+    .shape-1 { width: 400px; height: 400px; background: var(--primary); top: -10%; left: -10%; opacity: 0.1; }
+    .shape-2 { width: 300px; height: 300px; background: var(--secondary); bottom: 10%; right: -5%; opacity: 0.1; animation-delay: -5s; }
+
+    @keyframes float-shape {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(30px, 50px); }
+    }
+
+    /* Stats Section */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 2rem;
+      margin: 4rem 0;
+      text-align: center;
+      padding: 2rem;
+      background: rgba(255,255,255,0.02);
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .stat-item h3 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .stat-item p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-hero h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="theme-professional">
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/nikair_in?igsh=NmdkOWxta2R5dWFq" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/nikair/?trk=public_profile-settings_edit-profile-content&amp;originalSubdomain=in" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+      <div class="top-bar-right">
+        <a href="tel:+919511718139"><i class="fas fa-phone"></i> +91 9511718139</a>
+        <a href="tel:+918552850748" style="margin-left: 10px;"><i class="fas fa-phone"></i> +91 8552850748</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header" data-aos="fade-down">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Harsh Computer Academy</a>
+      <button class="nav-toggle" aria-label="toggle navigation">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="services.html">Courses</a>
+        <div class="nav-item">
+          <a href="#" class="dropdown-toggle">Franchise <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i></a>
+          <div class="dropdown-menu">
+            <a href="franchise-info.html">Information</a>
+            <a href="franchise-apply.html">Application Form</a>
+            <a href="franchise-login.html">Partner Login</a>
+          </div>
+        </div>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="about-hero">
+      <div class="container" data-aos="zoom-in">
+        <h1>About Us</h1>
+        <p class="lead">Your Trusted Partner for Technical Education & Career Growth.</p>
+      </div>
+    </section>
+
+    <section class="about-content">
+      <div class="floating-shape shape-1"></div>
+      <div class="floating-shape shape-2"></div>
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text" data-aos="fade-right">
+            <h2>Who We Are</h2>
+            <p><strong>Harsh Computer Academy</strong> is a premier institute affiliated with the <strong>Maharashtra Computer Technical Education Board, Nagpur</strong>. We are dedicated to providing high-quality computer education to students and professionals, equipping them with the skills needed to succeed in the digital age.</p>
+            <p>Our mission is to shape your bright future through practical training, expert guidance, and 100% placement assistance. We offer a wide range of courses including ADCA, Tally, Typing, and Programming at affordable fees.</p>
+            <a href="contact.html" class="btn-cta">Contact Us Today</a>
+          </div>
+          <div class="about-image" data-aos="fade-left">
+            <div class="about-image-wrapper">
+              <img src="Gemini_Generated_Image_x02ii9x02ii9x02i.png" alt="NikAir Team" style="box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid" data-aos="fade-up">
+          <div class="stat-item">
+            <h3>1000+</h3>
+            <p>Students Trained</p>
+          </div>
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Placement</p>
+          </div>
+          <div class="stat-item">
+            <h3>15+</h3>
+            <p>Courses</p>
+          </div>
+          <div class="stat-item">
+            <h3>10+</h3>
+            <p>Years Experience</p>
+          </div>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-card" data-aos="fade-up" data-aos-delay="0">
+            <i class="fas fa-user-shield"></i>
+            <h3>Quality First</h3>
+            <p>We prioritize quality education with up-to-date curriculum and practical exposure.</p>
+          </div>
+          <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fas fa-clock"></i>
+            <h3>Student Focus</h3>
+            <p>We provide free study materials, bags, and online support to every student.</p>
+          </div>
+          <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fas fa-star"></i>
+            <h3>Expertise</h3>
+            <p>Our faculty consists of industry experts dedicated to your success.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col contact-col" data-aos="fade-up">
+          <h4>Contact Us</h4>
+          <address class="contact-list">
+            Gulmohar Nagar, Near Netaji Subhashchandra Bose School,<br>
+            Bharatwada, Nagpur - 440024
+          </address>
+          <p>
+            <a href="tel:+919511718139">+91 9511718139</a>
+          </p>
+          <p><a href="http://www.raghuveersinghparmar.co" target="_blank">www.raghuveersinghparmar.co</a></p>
+        </div>
+
+        <div class="footer-col useful-links" data-aos="fade-up" data-aos-delay="100">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col about-col" data-aos="fade-up" data-aos-delay="200">
+          <h4>About</h4>
+          <p class="lead">Harsh Computer Academy offers top-notch technical education with 100% placement assistance. Affiliated with Maharashtra Computer Technical Education Board.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <small>&copy; <span id="year"></span> Harsh Computer Academy — All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      once: true
+    });
+  </script>
+  <div class="fixed-buttons">
+    <a href="https://wa.me/919511718139" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="tel:+919511718139" class="call-btn"><i class="fas fa-phone"></i></a>
+  </div>
+</body>
+</html>

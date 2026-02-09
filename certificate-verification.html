@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Certificate Verification — Harsh Computer Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-professional">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Harsh Computer Academy</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="student-zone.html">Student Zone</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="login-page">
+    <div class="login-wrapper" style="max-width: 600px; min-height: auto;">
+      <div class="login-left" style="padding: 3rem; width: 100%;">
+        <div class="form-header" style="text-align: center;">
+          <h2 style="color: var(--primary);">Certificate Verification</h2>
+          <p style="color: var(--text-muted);">Validate your certificate authenticity.</p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); verifyMock('Certificate');">
+          <div class="input-group">
+            <i class="fas fa-certificate"></i>
+            <input type="text" class="verification-input" placeholder="Enter Certificate No." required>
+          </div>
+          <button type="submit" class="btn-cta btn-block">Verify Certificate</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

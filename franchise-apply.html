@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Franchise Application — Harsh Computer Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-professional">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Harsh Computer Academy</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <div class="nav-item">
+          <a href="#" class="dropdown-toggle">Franchise <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i></a>
+          <div class="dropdown-menu">
+            <a href="franchise-info.html">Information</a>
+            <a href="franchise-apply.html">Application Form</a>
+            <a href="franchise-login.html">Partner Login</a>
+          </div>
+        </div>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="form-page">
+    <section class="booking-section">
+        <div class="container">
+            <h2>Franchise Application Form</h2>
+            <p>Fill in the details below to express your interest.</p>
+            <form class="booking-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Personal Details</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" name="mobile" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <h3 style="margin-bottom: 1.5rem; margin-top: 2rem; color: var(--primary);">Center Details</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Proposed City/Town</label>
+                        <input type="text" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <input type="text" name="state" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Address / Location</label>
+                    <textarea name="address" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Space Available (sq ft)</label>
+                        <input type="text" name="space" placeholder="e.g. 500 sq ft">
+                    </div>
+                    <div class="form-group">
+                        <label>Investment Capacity</label>
+                        <select name="investment">
+                            <option value="1-2 Lakhs">1-2 Lakhs</option>
+                            <option value="2-5 Lakhs">2-5 Lakhs</option>
+                            <option value="5+ Lakhs">5+ Lakhs</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-cta" style="width: 100%; margin-top: 1rem;">Submit Application</button>
+            </form>
+        </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

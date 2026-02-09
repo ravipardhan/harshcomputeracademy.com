@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Dashboard — Harsh Computer Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-professional">
+  
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand" style="margin-bottom: 2rem; padding-left: 1rem;">Harsh Academy</div>
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="width: 80px; height: 80px; background: var(--primary); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #fff;">
+          <i class="fas fa-user"></i>
+        </div>
+        <h4 id="std-name" style="color: var(--heading);">Student Name</h4>
+        <p id="std-id" style="font-size: 0.9rem; color: var(--text-muted);">ID: ...</p>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="#" class="std-nav-link active" data-target="std-dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="#" class="std-nav-link" data-target="std-courses"><i class="fas fa-book"></i> All Courses</a></li>
+        <li><a href="#" class="std-nav-link" data-target="std-downloads"><i class="fas fa-download"></i> Downloads</a></li>
+        <li><a href="#" class="std-nav-link" data-target="std-attendance"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+        <li><a href="#" class="std-nav-link" data-target="std-exams"><i class="fas fa-laptop-code"></i> Online Exams</a></li>
+        <li><a href="#" class="std-nav-link" data-target="std-fees"><i class="fas fa-rupee-sign"></i> Fees</a></li>
+        <li><a href="#" class="std-nav-link" data-target="std-certificates"><i class="fas fa-certificate"></i> Certificates</a></li>
+        <li><a href="#" class="std-nav-link" data-target="std-transcript"><i class="fas fa-file-alt"></i> Transcript</a></li>
+        <li><a href="#" class="std-nav-link" data-target="std-idcard"><i class="fas fa-id-card"></i> ID Card</a></li>
+        <li><a href="#" class="std-nav-link" data-target="std-notices"><i class="fas fa-bullhorn"></i> Notices</a></li>
+        <li><a href="#" class="std-nav-link" data-target="std-profile"><i class="fas fa-user-cog"></i> Profile</a></li>
+        <li><a href="index.html" style="color: var(--accent);"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <header class="dashboard-header">
+        <h2 style="color: var(--heading);">Student Panel</h2>
+        <div style="color: var(--text-muted);">Welcome Back!</div>
+      </header>
+
+      <!-- SECTION: DASHBOARD HOME -->
+      <div id="std-dashboard" class="std-section active">
+      <!-- Stats/Overview -->
+      <div class="highlights" style="padding: 0; margin-bottom: 3rem;">
+        <div class="card">
+          <h3>Attendance</h3>
+          <p style="font-size: 2rem; color: var(--primary); font-weight: bold;">85%</p>
+        </div>
+        <div class="card">
+          <h3>Enrolled Course</h3>
+          <p id="std-enrolled-course" style="font-size: 1.5rem; color: var(--secondary); font-weight: bold;">...</p>
+        </div>
+        <div class="card">
+          <h3>Fees Paid</h3>
+          <p id="std-fees-paid" style="font-size: 2rem; color: #2ecc71; font-weight: bold;">...</p>
+        </div>
+      </div>
+
+      <!-- Recent Downloads Preview -->
+      <section>
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Recent Downloads</h3>
+        <div id="std-recent-downloads" style="background: var(--bg-alt); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;">
+          <!-- Populated by JS -->
+          <div style="padding: 1rem; text-align: center; color: var(--text-muted);">Loading...</div>
+        </div>
+      </section>
+      </div>
+
+      <!-- SECTION: ALL COURSES -->
+      <div id="std-courses" class="std-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">All Available Courses</h3>
+        <div id="std-all-courses-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+            <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- SECTION: DOWNLOADS -->
+      <div id="std-downloads" class="std-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Study Materials & Downloads</h3>
+        <div id="std-full-downloads-list" style="display: grid; gap: 1rem;">
+            <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- SECTION: ATTENDANCE -->
+      <div id="std-attendance" class="std-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">My Attendance</h3>
+        <div class="attendance-stats-grid">
+            <div class="att-stat-card">
+                <h3>Total Days</h3>
+                <p id="std-att-total" style="color: var(--heading);">0</p>
+            </div>
+            <div class="att-stat-card">
+                <h3>Present</h3>
+                <p id="std-att-present" style="color: #2ecc71;">0</p>
+            </div>
+            <div class="att-stat-card">
+                <h3>Percentage</h3>
+                <p id="std-att-percentage" style="color: var(--primary);">0%</p>
+            </div>
+        </div>
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="std-att-history"></tbody>
+            </table>
+        </div>
+      </div>
+
+      <!-- SECTION: ONLINE EXAMS -->
+      <div id="std-exams" class="std-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Online Exams</h3>
+        <div id="std-exam-list">
+            <!-- Dynamic Exam Cards -->
+        </div>
+      </div>
+
+      <!-- SECTION: FEES -->
+      <div id="std-fees" class="std-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Fee Payment History</h3>
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                <span>Total Fees: <strong id="std-fee-total">...</strong></span>
+                <span>Paid: <strong id="std-fee-paid" style="color: #2ecc71;">...</strong></span>
+                <span>Pending: <strong id="std-fee-pending" style="color: #e74c3c;">...</strong></span>
+            </div>
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead><tr><th>Date</th><th>Amount</th><th>Receipt ID</th></tr></thead>
+                    <tbody id="std-fee-history"><!-- Dynamic --></tbody>
+                </table>
+            </div>
+        </div>
+      </div>
+
+      <!-- SECTION: CERTIFICATES -->
+      <div id="std-certificates" class="std-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">My Certificates</h3>
+        <div id="std-cert-list"><!-- Dynamic --></div>
+      </div>
+
+      <!-- SECTION: TRANSCRIPT -->
+      <div id="std-transcript" class="std-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Academic Transcript</h3>
+        <div id="std-transcript-content">
+            <!-- Dynamic Content -->
+        </div>
+      </div>
+
+      <!-- SECTION: ID CARD -->
+      <div id="std-idcard" class="std-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Student ID Card</h3>
+        <div id="std-idcard-content" style="display: flex; flex-direction: column; align-items: center; gap: 2rem;">
+            <!-- Dynamic Content -->
+        </div>
+      </div>
+
+      <!-- SECTION: PROFILE -->
+      <div id="std-profile" class="std-section">
+        <div class="profile-card">
+            <div class="profile-header-section">
+                <div class="profile-avatar-container">
+                    <div class="profile-avatar-icon"><i class="fas fa-user"></i></div>
+                </div>
+                <h2 class="profile-name-display" id="disp-name">Student Name</h2>
+                <span class="profile-role-badge">Student ID: <span id="disp-id">...</span></span>
+            </div>
+            <div class="profile-body">
+                <form id="stdProfileForm">
+                    <h4 style="margin-bottom: 1.5rem; color: var(--heading); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">Personal Information</h4>
+                    <div class="profile-form-grid">
+                        <div class="profile-field">
+                            <label><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="pName" required>
+                        </div>
+                        <div class="profile-field">
+                            <label><i class="fas fa-phone"></i> Mobile Number</label>
+                            <input type="tel" id="pMobile" required>
+                        </div>
+                        <div class="profile-field">
+                            <label><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="pEmail" placeholder="student@example.com">
+                        </div>
+                        <div class="profile-field">
+                            <label><i class="fas fa-map-marker-alt"></i> Address</label>
+                            <input type="text" id="pAddress" placeholder="City, State">
+                        </div>
+                    </div>
+
+                    <h4 style="margin-top: 2.5rem; margin-bottom: 1.5rem; color: var(--heading); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">Academic Details</h4>
+                    <div class="profile-form-grid">
+                        <div class="profile-field">
+                            <label><i class="fas fa-graduation-cap"></i> Enrolled Course</label>
+                            <input type="text" id="pCourse" readonly>
+                        </div>
+                        <div class="profile-field">
+                            <label><i class="fas fa-clock"></i> Batch Timing</label>
+                            <input type="text" id="pBatch" readonly>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button type="submit" class="btn-cta"><i class="fas fa-save"></i> Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+      </div>
+
+      <!-- SECTION: NOTICES -->
+      <div id="std-notices" class="std-section">
+        <h3 style="margin-bottom: 1.5rem; color: var(--heading);">Important Notices</h3>
+        <div style="background: rgba(212, 175, 55, 0.1); border-left: 4px solid var(--primary); padding: 1.5rem; border-radius: 5px; margin-bottom: 1rem;">
+          <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Exam Schedule Announced</h4>
+          <p>The final exams for Batch A will commence from 15th February. Please download the schedule from the downloads section.</p>
+        </div>
+        <div style="background: rgba(255, 255, 255, 0.05); border-left: 4px solid var(--text-muted); padding: 1.5rem; border-radius: 5px;">
+          <h4 style="color: var(--heading); margin-bottom: 0.5rem;">Holiday Notice</h4>
+          <p>The institute will remain closed on 26th January for Republic Day celebrations.</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Take Exam Modal -->
+  <div id="takeExamModal" class="modal">
+    <div class="modal-content" style="max-width: 800px; height: 90vh; overflow-y: auto;">
+        <span class="close-modal" onclick="closeModal('takeExamModal')">&times;</span>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3 id="takeExamTitle" style="margin: 0;">Exam Title</h3>
+            <div style="background: var(--primary); color: #000; padding: 0.5rem 1rem; border-radius: 5px; font-weight: bold;">Time: 30 Mins</div>
+        </div>
+        <form id="submitExamForm">
+            <input type="hidden" id="attemptExamId">
+            <div id="exam-questions-render"></div>
+            <button type="submit" class="btn-cta" style="width: 100%; margin-top: 2rem;">Submit Exam</button>
+        </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
